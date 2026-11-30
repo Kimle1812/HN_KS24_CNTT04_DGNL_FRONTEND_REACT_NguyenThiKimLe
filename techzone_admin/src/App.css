@@ -4,3 +4,114 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
 }
+
+
+/* Tiêu đề TechZone- Admin */
+.topbar {
+  background-color: #b91c1c;
+  color: #ffffff;
+  width: 100%;
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.brand-name {
+  font-size:medium;
+  font-weight: 700;
+  letter-spacing:normal;
+}
+
+
+/* Trang chính */
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  min-width: 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-size:large;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.btn-add {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size:small;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: #991b1b;
+}
+
+/* Bảng sản phẩm */
+.table-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size:medium;
+}
+
+.product-table thead th {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.product-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef2f6;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-table tbody tr:hover {
+  background-color: #fafbfd;
+}
+
+.table-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
