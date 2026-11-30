@@ -1,11 +1,11 @@
 import React from 'react'
 import ProductRow from './ProductRow'
 
-export default function ProductTable() {
+export default function ProductTable({ products = [], categoryNames = {}, onEdit, onDelete }) {
   return (
     <div className='table-card'>
-      <div className='table-wapper'>
-        <table className="product-table ">
+      <div className='table-wrapper'>
+        <table data-testid="product-table" className="product-table ">
           <thead className="table-header">
             <tr>
               <th >Tên</th>
@@ -18,7 +18,15 @@ export default function ProductTable() {
             </tr>
           </thead>
           <tbody >
-            <ProductRow></ProductRow>
+            {products.map((p) => (
+              <ProductRow
+                key={p.id}
+                product={p}
+                categoryNames={categoryNames}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            ))}
           </tbody>
         </table>
       </div>

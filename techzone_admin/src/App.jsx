@@ -1,9 +1,11 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AppProvider, useApp } from './context/AppContext.jsx';
+import ProductListPage from './pages/ProductListPage.jsx';
+import ProductFormPage from './pages/ProductFormPage.jsx';
 
-import ProductTable from './components/ProductTable.jsx';
-import sampleProducts, { categoryNames } from './data/sample.js';
-export default function App() {
+function Shell() {
+  const { toastMessage } = useApp();
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -13,19 +15,23 @@ export default function App() {
       </header>
 
       <main className="page-container">
-        <div className="page-header">
-          <h1 className="page-title">Sản phẩm</h1>
-          <button
-            type="button"
-            className="btn-add"
-          >
-            Thêm sản phẩm
-          </button>
-        </div>
-
-        <ProductTable/>
-
+        <Routes>
+          <Route path="/" element={<Navigate replace to="/products" />} />
+          <Route path="/products" element={<ProductListPage />} />
+          <Route path="/products/new" element={<ProductFormPage />} />
+          <Route path="/products/:id/edit" element={<ProductFormPage />} />
+        </Routes>
       </main>
+
+      {toastMessage && <div data-testid="toast" className="toast">{toastMessage}</div>}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <Shell />
+    </AppProvider>
   );
 }
